@@ -1,54 +1,32 @@
 #include "Move.h"
-
-Move::Move() : from(""),
-               to(""),
-               movedPiece(),
-               capturedPiece(),
-               type(MoveType::NORMAL),
-               promotionPiece(PieceType::QUEEN)
+Move::Move():from(""),to(""),movedPiece(),capturedPiece(),type(MoveType::NORMAL),promotionPiece(PieceType::QUEEN)
 {
 }
-
-Move::Move(
-    const std::string &from,
-    const std::string &to,
-    const Piece &movedPiece,
-    const Piece &capturedPiece) : from(from),
-                                  to(to),
-                                  movedPiece(movedPiece),
-                                  capturedPiece(capturedPiece),
-                                  type(MoveType::NORMAL),
-                                  promotionPiece(PieceType::QUEEN)
+Move::Move(const std::string& from,const std::string& to,const Piece& movedPiece,const Piece& capturedPiece):from(from),to(to),movedPiece(movedPiece),capturedPiece(capturedPiece),type(MoveType::NORMAL),promotionPiece(PieceType::QUEEN)
 {
-
-    this->from = from;
-    this->to = to;
-
-    this->movedPiece = movedPiece;
-    this->capturedPiece = capturedPiece;
+    this->from=from;
+    this->to=to;
+    this->movedPiece=movedPiece;
+    this->capturedPiece=capturedPiece;
 }
 std::string Move::getFrom() const
 {
     return from;
 }
-
 std::string Move::getTo() const
 {
     return to;
 }
-
 Piece Move::getMovedPiece() const
 {
     return movedPiece;
 }
-
 Piece Move::getCapturedPiece() const
 {
     return capturedPiece;
 }
 bool Move::isCapture() const
 {
-
     return !capturedPiece.isEmpty();
 }
 MoveType Move::getMoveType() const
@@ -61,9 +39,9 @@ PieceType Move::getPromotionPiece() const
 }
 void Move::setMoveType(MoveType moveType)
 {
-    type = moveType;
+    type=moveType;
 }
 void Move::setPromotionPiece(PieceType pieceType)
 {
-    promotionPiece = pieceType;
+    promotionPiece=pieceType;
 }

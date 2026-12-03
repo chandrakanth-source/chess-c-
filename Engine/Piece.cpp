@@ -1,74 +1,57 @@
 #include "Piece.h"
 #include <cctype>
-
 Piece::Piece()
 {
-    type = PieceType::EMPTY;
-    color = Color::NONE;
+    type=PieceType::EMPTY;
+    color=Color::NONE;
 }
-
-Piece::Piece(PieceType type, Color color)
+Piece::Piece(PieceType type,Color color)
 {
-    this->type = type;
-    this->color = color;
+    this->type=type;
+    this->color=color;
 }
-
 PieceType Piece::getType() const
 {
     return type;
 }
-
 Color Piece::getColor() const
 {
     return color;
 }
-
 bool Piece::isEmpty() const
 {
-    return type == PieceType::EMPTY;
+    return type==PieceType::EMPTY;
 }
-
 char Piece::getSymbol() const
 {
-
-    char symbol = '.';
-
-    switch (type)
+    char symbol='.';
+    switch(type)
     {
-
     case PieceType::PAWN:
-        symbol = 'P';
+        symbol='P';
         break;
-
     case PieceType::KNIGHT:
-        symbol = 'N';
+        symbol='N';
         break;
-
     case PieceType::BISHOP:
-        symbol = 'B';
+        symbol='B';
         break;
-
     case PieceType::ROOK:
-        symbol = 'R';
+        symbol='R';
         break;
-
     case PieceType::QUEEN:
-        symbol = 'Q';
+        symbol='Q';
         break;
-
     case PieceType::KING:
-        symbol = 'K';
+        symbol='K';
         break;
-
     case PieceType::EMPTY:
-        symbol = '.';
+        symbol='.';
         break;
     }
-
-    if (color == Color::BLACK)
+    if(color==Color::BLACK)
     {
-        symbol = std::tolower(symbol);
+        symbol=std::tolower(symbol);
     }
-
     return symbol;
 }
